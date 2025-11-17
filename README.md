@@ -39,10 +39,10 @@ An educational, portfolio-ready Java project simulating core airport operations 
            ^           ^                           |
            |           |                           |
            |           |                           v
-         +------------------+          +-----------------------+
+         +------------------+           +-----------------------+
          |  AirplaneManager  |----->    |  PassengerManager     |
          |  Creates planes   |          |  Spawns passengers    |
-         +------------------+          +-----------------------+
+         +------------------+           +-----------------------+
                  |
                  v threads
             +----------+
