@@ -1,0 +1,97 @@
+{
+  "passengerOptions": [
+    {
+      "name": "BostonPassenger",
+      "destination": "BOSTON",
+      "qta": 2
+    },
+    {
+      "name": "DallasPassenger",
+      "destination": "DALLAS",
+      "qta": 200
+    },
+    {
+      "name": "NotPassenger",
+      "destination": "DOI",
+      "qta": 2
+    },
+    {
+      "name": "TEST_JSON_PASSENGER",
+      "destination": "TEST_DESTINATION",
+      "qta": 4
+    }
+  ],
+  "gateOptions":[
+    {
+      "name": "gate1",
+	  "timeForOperation": "5",
+	  "maxPassengers": "400"
+    },
+    {
+      "name": "gate2",
+	  "timeForOperation": "6",
+	  "maxPassengers": "400"
+    }
+  ],
+  "runwayOptions": [
+    {
+      "name": "runway1",
+      "timeForOperation": "7"
+    },{
+      "name": "runway2",
+      "timeForOperation": "8"
+    }
+  ],
+  "flightScheduleOptions": [
+    {
+      "airplaneName": "FIRST_FLIGHT",
+      "origin": "BOSTON",
+      "destination": "DALLAS",
+      "maxPassengers": "100",
+      "timesOfOperation": "3",
+      "spawnTime": "10",
+      "airplanePassengerOptions": [
+        {
+          "name": "Air330Passenger",
+          "destination": "NEW_YORK",
+          "qta": 8
+        }
+      ]
+    },
+    {
+      "airplaneName": "SECOND_FLIGHT",
+      "origin": "BOSTON",
+      "destination": "NEW_YORK",
+      "maxPassengers": "100",
+      "timesOfOperation": "3",
+      "spawnTime": "10",
+      "airplanePassengerOptions": [
+        {
+          "name": "FirstFlightPassengers",
+          "keepStatus": "true",
+          "destination": "DALLAS",
+          "qta": 8
+        }
+      ]
+    },
+    {
+      "airplaneName": "THIRD_FLIGHT",
+      "origin": "BOSTON",
+      "destination": "NEW_YORK",
+      "maxPassengers": "100",
+      "timesOfOperation": "3",
+      "spawnTime": "10",
+      "airplanePassengerOptions": [
+        {
+          "name": "SecondFlightPassengers",
+          "keepStatus": "true",
+          "qta": 8
+        }
+      ]
+    }
+  ],
+  "towerOptions":{
+    "name": "tower1",
+    "timeOfOperation": 2
+  }
+}
