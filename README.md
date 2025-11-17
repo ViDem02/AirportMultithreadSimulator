@@ -154,17 +154,10 @@ lib/gson-2.3.jar                      – JSON parsing
 - **Deterministic Timing**: Central clock abstraction facilitates consistent simulated progression.
 - **Graceful Degradation**: Fallback enums / try-catch for malformed config entries.
 
-## 10. How to Demonstrate (Portfolio Tips)
-When showcasing:
-- Start with one flight; show gate/runway allocation in GUI masks & status keepers.
-- Adjust a tower slider to demonstrate variable operation durations.
-- Spawn multiple flights to illustrate contention and semaphore blocking.
-- Highlight code for `Semaphore` to discuss low-level concurrency patterns.
-
-## 11. License
+## 10. License
 No license selected yet. For open-source portfolio distribution, consider adding `MIT` for simplicity or `Apache-2.0` if you want explicit patent grants. Let me know and I can add the file.
 
-## 12. Credits
+## 11. Credits
 Developed as a learning and showcase project in multithreaded simulation, GUI design, and configuration-driven architecture.
 
 ---
