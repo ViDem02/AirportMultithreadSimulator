@@ -22,6 +22,7 @@ import com.Utilities.Files.FilesStructures.TowerOptions;
 import com.Utilities.IDs.Id;
 import com.Utilities.IDs.IdAuthors;
 import com.Utilities.IDs.IdPrefixes;
+import com.Utilities.Statistics.SimulationStatistics;
 
 public class Tower {
 
@@ -41,9 +42,10 @@ public class Tower {
 
     private GUISlider slider;
     private Actuator actuator;
+    private final SimulationStatistics statistics;
 
 
-    public Tower(InfrastructureManager infrastructureManager, ClockV2 sleepClock, MaskManager<Mask> maskMaskManager, GUISliderManager sliders, ActuatorManager actuators) {
+    public Tower(InfrastructureManager infrastructureManager, ClockV2 sleepClock, MaskManager<Mask> maskMaskManager, GUISliderManager sliders, ActuatorManager actuators, SimulationStatistics statistics) {
 
         GeneralFile o = FileManager.getGeneralFile();
         TowerOptions tOpts = o.getTowerOptions();
@@ -53,6 +55,7 @@ public class Tower {
 
         this.sleepClock = sleepClock;
         this.infrastructureManager = infrastructureManager;
+        this.statistics = statistics;
 
         int min = operationTime - RANGE;
         if (min <= 0) min = 1;
@@ -93,7 +96,10 @@ public class Tower {
 
         waitOp(StandardTowerOperations.APPROVING_LANDING, airplane);
 
+        int waitStart = sleepClock.getTime();
+        long wallStart = System.nanoTime();
         Runway runway = runways.waitAndTake();
+        statistics.resourceWaited(SimulationStatistics.Resource.RUNWAY, sleepClock.getTime() - waitStart, System.nanoTime() - wallStart);
         runway.assignToPlane(airplane.getId().toString());
         //airplane.setAirplaneState(StandardAirplaneStates.LANDING.toString() + " ON RWY " + runway.getName());
 
@@ -123,7 +129,10 @@ public class Tower {
 
         waitOp(StandardTowerOperations.ASSIGNING_GATE, airplane);
 
+        int waitStart = sleepClock.getTime();
+        long wallStart = System.nanoTime();
         Gate gate = gates.waitAndTake();
+        statistics.resourceWaited(SimulationStatistics.Resource.GATE, sleepClock.getTime() - waitStart, System.nanoTime() - wallStart);
         gate.assignToPlane(airplane.getId().toString());
         //airplane.setAirplaneState(StandardAirplaneStates.AT_GATE.toString() + " " + gate.getName());
 
@@ -149,7 +158,10 @@ public class Tower {
 
         waitOp(StandardTowerOperations.APPROVING_TAKEOFF, airplane);
 
+        int waitStart = sleepClock.getTime();
+        long wallStart = System.nanoTime();
         Runway runway = runways.waitAndTake();
+        statistics.resourceWaited(SimulationStatistics.Resource.RUNWAY, sleepClock.getTime() - waitStart, System.nanoTime() - wallStart);
         runway.assignToPlane(airplane.getId().toString());
         //airplane.setAirplaneState(StandardAirplaneStates.TAKING_OFF + " ON RWY " + runway.getName());
 

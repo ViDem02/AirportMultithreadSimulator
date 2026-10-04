@@ -8,6 +8,7 @@ An educational, portfolio-ready Java project simulating core airport operations 
 - **Dynamic Resource Management**: `Tower` arbitrates landing, takeoff, gate assignment and releases using internal timing (slider-adjustable) and queues (`QuantityKeptArrayList`).
 - **Config-Driven World**: JSON (`ConfigFiles/config.json`) defines passengers, gates, runways, flights, tower parameters—loaded via Gson.
 - **GUI Monitoring & Control**: Modular Swing panels (Status Keepers, Sliders, Actuators, Masks) surface live system state and allow interactive manipulation of timings and control toggles.
+- **Runtime Statistics**: A completion report records configured/completed aircraft, peak concurrent aircraft threads, runway and gate waiting time, wall-clock execution time, and throughput.
 - **Extensible Architecture**: Managers encapsulate creation, identification (`Id` system), and lifecycle of domain entities to ease feature extension.
 
 ## 2. High-Level Architecture
@@ -123,6 +124,13 @@ java -cp out;lib\gson-2.3.jar com.Main
 - **Add Resources**: Extend `gateOptions` or `runwayOptions` arrays; increase throughput and contention complexity.
 - **Custom Timing**: Introduce new sliders by creating `GUISlider` instances and wiring them into managers.
 - **Monitoring**: Add new `StatusKeeper` instances to visualize additional state (e.g., average wait time, throughput).
+- **Statistics report**: After all configured aircraft reach `GONE`, the manager writes `statistics.csv` in the process working directory. Run from the project root so `ConfigFiles/config.json` is found. The CSV contains:
+  - configured, started, and completed aircraft;
+  - peak concurrent aircraft threads;
+  - average and maximum simulated-clock wait for runway and gate acquisition;
+  - average wall-clock wait for those resources;
+  - total wall-clock execution time and aircraft throughput per second.
+  Repeat concurrency experiments by changing `flightScheduleOptions` in `ConfigFiles/config.json` and preserving each generated CSV under a distinct name.
 - **Advanced States**: Re-enable or expand commented `PhaseChecker` validations to enforce stricter lifecycle state transitions.
 - **Persistence**: Replace in-memory containers with database-backed repositories for long-running simulations.
 

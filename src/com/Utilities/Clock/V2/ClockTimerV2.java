@@ -40,6 +40,17 @@ public class ClockTimerV2 implements Runnable{
         clockV2.addSliderAndActuator(actuator, slider);
     }
 
+    public void setEnabled(boolean enabled) {
+        actuator.updateAll(enabled);
+    }
+
+    public void setTickDelay(int milliseconds) {
+        if (milliseconds <= 0) {
+            throw new IllegalArgumentException("Tick delay must be positive");
+        }
+        slider.setValue(milliseconds);
+    }
+
     @Override
     public void run() {
         hasStarted = true;

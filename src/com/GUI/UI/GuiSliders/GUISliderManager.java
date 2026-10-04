@@ -72,6 +72,10 @@ public class GUISliderManager extends ArrayList<GUISlider> {
 
     public GUISliderManager() {
 
+        if (GraphicsEnvironment.isHeadless()) {
+            return;
+        }
+
         //Generate frame
         frame = new JFrame("REGULATORS MANGER");
         JFrame.setDefaultLookAndFeelDecorated(true);
@@ -153,6 +157,9 @@ public class GUISliderManager extends ArrayList<GUISlider> {
 
 
     public void generateGUI() {
+        if (GraphicsEnvironment.isHeadless()) {
+            return;
+        }
         if (this.size() == 0) {
             System.out.println("No regulators have been added");
             return;

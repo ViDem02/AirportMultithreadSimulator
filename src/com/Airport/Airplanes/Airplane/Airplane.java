@@ -17,6 +17,7 @@ import com.Utilities.Clock.V2.ClockV2;
 import com.Utilities.Containers.PassengerContainer;
 import com.Utilities.IDs.Id;
 import com.Utilities.Semaphore.NonStandardBooleanSemaphore;
+import com.Utilities.Statistics.SimulationStatistics;
 
 public class Airplane implements  Runnable{
 
@@ -47,6 +48,7 @@ public class Airplane implements  Runnable{
     private GUISlider guiSlider;
 
     private NonStandardBooleanSemaphore semaphore;
+    private final SimulationStatistics statistics;
 
 
     public Airplane(
@@ -63,10 +65,12 @@ public class Airplane implements  Runnable{
             ClockV2 clockV2,
             ActuatorManager actuators,
             GUISliderManager sliders,
-            MaskManager<Mask> maskMaskManager
+            MaskManager<Mask> maskMaskManager,
+            SimulationStatistics statistics
             ) {
 
         this.clockV2 = clockV2;
+        this.statistics = statistics;
         this.tower = tower;
         this.name = name;
         this.origin =       new GuiKept<>(origin);
@@ -105,6 +109,7 @@ public class Airplane implements  Runnable{
     
     @Override
     public void run() {
+        statistics.aircraftStarted();
         try {
             clockV2.waitExactClockTime(spawnTime.get());
             this.setAirplaneState(StandardAirplaneStates.APPROACHING);
@@ -144,11 +149,10 @@ public class Airplane implements  Runnable{
 
             timingAndRoutineOperations();
             this.setAirplaneState(StandardAirplaneStates.GONE);
-
-
+            statistics.aircraftCompleted();
 
         } catch (Exception e) {
-
+            statistics.aircraftCompleted();
             e.printStackTrace();
         }
     }

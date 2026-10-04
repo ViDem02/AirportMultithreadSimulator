@@ -18,6 +18,7 @@ import com.Utilities.Files.FilesStructures.FlightScheduleOption;
 import com.Utilities.IDs.Id;
 import com.Utilities.IDs.IdAuthors;
 import com.Utilities.IDs.IdPrefixes;
+import com.Utilities.Statistics.SimulationStatistics;
 
 import java.util.ArrayList;
 
@@ -26,6 +27,7 @@ public class AirplaneManager extends ArrayList<Airplane>{
     int airplanePassengerIndex = 0;
     int airplaneIndex = 0;
     MaskManager<Mask> maskMaskManager;
+    private final SimulationStatistics statistics;
 
     public Id generateAirplanePassengerId(){
         airplanePassengerIndex++;
@@ -65,11 +67,12 @@ public class AirplaneManager extends ArrayList<Airplane>{
         return result;
     }
 
-    public AirplaneManager(ClockV2 clockV2, Tower tower, InfrastructureManager infrastructureManager, MaskManager<Mask> maskMaskManager, ActuatorManager actuators, GUISliderManager sliders) {
+    public AirplaneManager(ClockV2 clockV2, Tower tower, InfrastructureManager infrastructureManager, MaskManager<Mask> maskMaskManager, ActuatorManager actuators, GUISliderManager sliders, SimulationStatistics statistics) {
 
         FlightScheduleOption[] fOpts = FileManager.getGeneralFile().getFlightScheduleOptions();
 
         this.maskMaskManager = maskMaskManager;
+        this.statistics = statistics;
 
         for (FlightScheduleOption fOpt : fOpts){
 
@@ -100,7 +103,8 @@ public class AirplaneManager extends ArrayList<Airplane>{
                     clockV2,
                     actuators,
                     sliders,
-                    maskMaskManager
+                    maskMaskManager,
+                    statistics
             );
 
             this.add(a);
@@ -114,5 +118,25 @@ public class AirplaneManager extends ArrayList<Airplane>{
             Thread thread = new Thread(a);
             thread.start();
         }
+        Thread reportThread = new Thread(() -> {
+            while (!statistics.isComplete()) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
+            statistics.writeCsv("statistics.csv");
+        }, "statistics-reporter");
+        reportThread.setDaemon(true);
+        reportThread.start();
+    }
+
+    public void waitForCompletion() throws InterruptedException {
+        while (!statistics.isComplete()) {
+            Thread.sleep(50);
+        }
+        statistics.writeCsv("statistics.csv");
     }
 }

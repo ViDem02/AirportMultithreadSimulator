@@ -8,6 +8,10 @@ import java.io.*;
 public class FileManager {
 
     public static String getConfigFilePath(String fileName){
+        String configuredPath = System.getProperty("airport.config.path");
+        if (configuredPath != null && fileName.equals("config.json")) {
+            return configuredPath;
+        }
         String root = System.getProperty("user.dir");
         return root+File.separator+"ConfigFiles"+File.separator+fileName;
     }
